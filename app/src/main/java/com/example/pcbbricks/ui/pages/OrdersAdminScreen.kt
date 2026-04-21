@@ -1,0 +1,189 @@
+package com.example.pcbbricks.ui.pages
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.ListAlt
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
+import com.example.pcbbricks.model.OrderData
+import com.example.pcbbricks.ui.orders.OrdersState
+import com.example.pcbbricks.ui.orders.OrdersViewModel
+import com.example.pcbbricks.ui.theme.YellowPrimary
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel = viewModel()) {
+    val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.fetchAdminOrders()
+    }
+
+    Scaffold(
+        topBar = {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(YellowPrimary)
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = { navController.navigateUp() }) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.Black)
+                }
+                Text("Number of Orders", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+            }
+        },
+        bottomBar = {
+            NavigationBar(
+                containerColor = Color.Black,
+                contentColor = Color.White
+            ) {
+                NavigationBarItem(
+                    icon = { Icon(Icons.Filled.Home, contentDescription = "Home") },
+                    label = { Text("Home") },
+                    selected = false,
+                    onClick = { navController.navigate("admin_home") },
+                    colors = NavigationBarItemDefaults.colors(
+                        unselectedIconColor = Color.Gray,
+                        unselectedTextColor = Color.Gray,
+                        indicatorColor = Color.Transparent
+                    )
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
+                    label = { Text("Categories") },
+                    selected = false,
+                    onClick = { navController.navigate("all_categories/true") },
+                    colors = NavigationBarItemDefaults.colors(
+                        unselectedIconColor = Color.Gray,
+                        unselectedTextColor = Color.Gray,
+                        indicatorColor = Color.Transparent
+                    )
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Filled.ListAlt, contentDescription = "Orders") },
+                    label = { Text("Orders") },
+                    selected = true,
+                    onClick = { },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = YellowPrimary,
+                        selectedTextColor = YellowPrimary,
+                        indicatorColor = Color.Transparent
+                    )
+                )
+                NavigationBarItem(
+                    icon = { Icon(Icons.Filled.Person, contentDescription = "Account") },
+                    label = { Text("Account") },
+                    selected = false,
+                    onClick = { navController.navigate("admin_profile") },
+                    colors = NavigationBarItemDefaults.colors(
+                        unselectedIconColor = Color.Gray,
+                        unselectedTextColor = Color.Gray,
+                        indicatorColor = Color.Transparent
+                    )
+                )
+            }
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding).fillMaxSize().background(Color.Black)) {
+            when (val currentState = state) {
+                is OrdersState.Loading -> {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = Color.Black)
+                }
+                is OrdersState.Error -> {
+                    Text(text = currentState.message, color = Color.Red, modifier = Modifier.align(Alignment.Center))
+                }
+                is OrdersState.Success -> {
+                    if (currentState.orders.isEmpty()) {
+                        Text(text = "No orders found", color = Color.White, modifier = Modifier.align(Alignment.Center))
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            items(currentState.orders) { order ->
+                                OrderItemCard(
+                                    order = order,
+                                    onClick = {
+                                        navController.navigate("admin_order_status/${order.id}")
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun OrderItemCard(
+    order: OrderData,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A1A))
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(60.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color.DarkGray),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(order.product_name.take(1), fontWeight = FontWeight.Bold, color = Color.White)
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(order.order_number ?: "#${order.id}", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+                Text(order.customer_name ?: "Unknown Customer", color = Color.LightGray, fontSize = 12.sp)
+                Text(order.product_name, fontSize = 14.sp, color = Color.White)
+                Text("Qty: ${order.quantity}", color = Color.LightGray, fontSize = 12.sp)
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text("₹${order.total_amount ?: order.total_price ?: "0"}", fontWeight = FontWeight.Bold, color = YellowPrimary)
+                Text(
+                    order.status.uppercase(),
+                    color = when(order.status.lowercase()) {
+                        "pending" -> Color.Blue
+                        "confirmed" -> Color(0xFF4CAF50)
+                        "delivered" -> Color.Gray
+                        else -> Color.Gray
+                    },
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
