@@ -82,7 +82,7 @@ fun AdminHomePage(navController: NavController, viewModel: HomeViewModel = andro
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -198,7 +198,7 @@ fun AdminHomePage(navController: NavController, viewModel: HomeViewModel = andro
                                 product = product,
                                 onProductClick = navigateToDetails,
                                 onEditClick = navigateToDetails,
-                                onDeleteClick = { ProductRepository.deleteProduct(product.id) }
+                                onDeleteClick = { viewModel.deleteProduct(product.id) }
                             )
                         }
                     }
@@ -220,7 +220,7 @@ fun AdminHomePage(navController: NavController, viewModel: HomeViewModel = andro
                             product = product,
                             onProductClick = navigateToDetails,
                             onEditClick = navigateToDetails,
-                            onDeleteClick = { ProductRepository.deleteProduct(product.id) }
+                            onDeleteClick = { viewModel.deleteProduct(product.id) }
                         )
                     }
                     item {
@@ -276,11 +276,14 @@ private fun TopAppBar(navController: NavController) {
                 tint = Color.White,
                 modifier = Modifier.clickable { navController.navigate("admin_transport") }
             )
-            Icon(
-                Icons.Filled.Person, 
-                contentDescription = "Profile", 
-                tint = Color.White,
-                modifier = Modifier.clickable { navController.navigate("admin_profile") }
+            Image(
+                painter = painterResource(id = R.drawable.profile_placeholder),
+                contentDescription = "Profile",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape)
+                    .clickable { navController.navigate("admin_profile") },
+                contentScale = ContentScale.Crop
             )
         }
     }

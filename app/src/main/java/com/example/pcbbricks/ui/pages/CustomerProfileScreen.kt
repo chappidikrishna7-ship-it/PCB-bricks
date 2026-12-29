@@ -50,12 +50,12 @@ fun CustomerProfileScreen(navController: NavController, viewModel: ProfileViewMo
         }
     }
 
-    Scaffold(containerColor = Color.White) { innerPadding ->
+    Scaffold(containerColor = Color.Black) { innerPadding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color(0xFFF5F5F5)) // Light Gray Background
+                .background(Color.Black) // Dark Background
         ) {
             item {
                 // Header
@@ -86,14 +86,14 @@ fun CustomerProfileScreen(navController: NavController, viewModel: ProfileViewMo
                         )
                         Spacer(modifier = Modifier.width(16.dp))
                         Column {
-                            Text(state.name, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp)
+                            Text(state.name, fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = Color.White)
                             Text(state.email, color = Color.Gray, fontSize = 14.sp)
                         }
                     }
                     Spacer(modifier = Modifier.height(24.dp))
 
                     // Options
-                    ProfileOption(icon = Icons.Default.Description, text = "Order Status", onClick = { navController.navigate("order_status") })
+                    ProfileOption(icon = Icons.Default.Description, text = "My Orders", onClick = { navController.navigate("orders") })
                     ProfileOption(icon = Icons.Default.Settings, text = "Settings", onClick = { navController.navigate("customer_settings") })
                     ProfileOption(icon = Icons.Default.LocationOn, text = "location")
                     ProfileOption(icon = Icons.Default.ExitToApp, text = "Log out", onClick = {
@@ -116,7 +116,7 @@ private fun ProfileOption(icon: ImageVector, text: String, onClick: () -> Unit =
     ) {
         Icon(icon, contentDescription = text, tint = Color.Gray)
         Spacer(modifier = Modifier.width(16.dp))
-        Text(text, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.Black)
+        Text(text, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = Color.White)
         Spacer(modifier = Modifier.weight(1f))
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = Color.Gray)
     }

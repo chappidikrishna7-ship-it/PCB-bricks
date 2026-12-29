@@ -54,7 +54,7 @@ fun AdminEditProfileScreen(navController: NavController) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = YellowPrimary)
             )
         },
-        containerColor = Color.White
+        containerColor = Color.Black
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -74,7 +74,7 @@ fun AdminEditProfileScreen(navController: NavController) {
                     contentScale = ContentScale.Crop
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                Text("Change Picture", fontWeight = FontWeight.SemiBold, color = Color.Black, modifier = Modifier.clickable { /* TODO */ })
+                Text("Change Picture", fontWeight = FontWeight.SemiBold, color = Color.White, modifier = Modifier.clickable { /* TODO */ })
 
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -108,9 +108,9 @@ fun AdminEditProfileScreen(navController: NavController) {
                         .fillMaxWidth()
                         .height(50.dp),
                     shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
+                    colors = ButtonDefaults.buttonColors(containerColor = YellowPrimary)
                 ) {
-                    Text("Update Profile", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("Update Profile", color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -125,7 +125,7 @@ private fun EditProfileTextField(
     isPassword: Boolean = false
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text(label, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.Black)
+        Text(label, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
         Spacer(modifier = Modifier.height(4.dp))
         OutlinedTextField(
             value = value,
@@ -135,10 +135,12 @@ private fun EditProfileTextField(
             visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Color.Gray,
-                unfocusedBorderColor = Color.LightGray,
-                focusedTextColor = Color.Black,
-                unfocusedTextColor = Color.Black,
-                cursorColor = Color.Black
+                unfocusedBorderColor = Color.DarkGray,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                cursorColor = YellowPrimary,
+                focusedLabelColor = Color.LightGray,
+                unfocusedLabelColor = Color.Gray
             )
         )
     }

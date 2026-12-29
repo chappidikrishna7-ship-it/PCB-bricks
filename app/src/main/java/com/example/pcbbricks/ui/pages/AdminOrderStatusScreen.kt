@@ -66,7 +66,7 @@ fun AdminOrderStatusScreen(navController: NavController, orderId: String = "") {
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -232,7 +232,7 @@ private fun OrderItem(imageRes: Int, title: String, details: String, price: Stri
             Text(details, color = Color.LightGray, fontSize = 12.sp)
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text("₹$price", fontWeight = FontWeight.Bold, color = Color.White)
+            Text("Ã¢â€šÂ¹$price", fontWeight = FontWeight.Bold, color = Color.White)
             Text("Qty: $qty", color = Color.LightGray, fontSize = 12.sp)
         }
     }

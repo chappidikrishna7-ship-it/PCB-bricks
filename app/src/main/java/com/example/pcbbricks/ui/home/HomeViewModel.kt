@@ -150,4 +150,28 @@ class HomeViewModel : ViewModel() {
     fun fetchProducts() {
         fetchData()
     }
+
+    fun deleteProduct(productId: String) {
+        viewModelScope.launch {
+            try {
+                // Optimistic UI update
+                val currentProducts = _products.value.toMutableList()
+                currentProducts.removeAll { it.id == productId }
+                _products.value = currentProducts
+                ProductRepository.deleteProduct(productId)
+
+                // API call to delete from backend
+                val response = RetrofitClient.apiService.deleteProduct(productId)
+                if (!response.isSuccessful || response.body()?.success == false) {
+                    // Revert on failure
+                    fetchData()
+                    _error.value = response.body()?.message ?: "Failed to delete product"
+                }
+            } catch (e: Exception) {
+                // Revert on failure
+                fetchData()
+                _error.value = "Network error: ${e.message}"
+            }
+        }
+    }
 }

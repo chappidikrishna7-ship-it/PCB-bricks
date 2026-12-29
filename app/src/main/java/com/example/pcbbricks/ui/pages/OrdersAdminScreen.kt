@@ -49,7 +49,7 @@ fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel =
                 IconButton(onClick = { navController.navigateUp() }) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.Black)
                 }
-                Text("Number of Orders", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                Text("All Orders", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
             }
         },
         bottomBar = {
@@ -72,7 +72,7 @@ fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel =
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -107,7 +107,7 @@ fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel =
         Box(modifier = Modifier.padding(innerPadding).fillMaxSize().background(Color.Black)) {
             when (val currentState = state) {
                 is OrdersState.Loading -> {
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = Color.Black)
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = YellowPrimary)
                 }
                 is OrdersState.Error -> {
                     Text(text = currentState.message, color = Color.Red, modifier = Modifier.align(Alignment.Center))
@@ -126,6 +126,12 @@ fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel =
                                     order = order,
                                     onClick = {
                                         navController.navigate("admin_order_status/${order.id}")
+                                    },
+                                    onAccept = {
+                                        viewModel.updateOrderStatus(order.id, "confirmed")
+                                    },
+                                    onReject = {
+                                        viewModel.updateOrderStatus(order.id, "rejected")
                                     }
                                 )
                             }
@@ -140,49 +146,94 @@ fun OrdersAdminScreen(navController: NavController, viewModel: OrdersViewModel =
 @Composable
 private fun OrderItemCard(
     order: OrderData,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onAccept: () -> Unit = {},
+    onReject: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A1A))
     ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(60.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.DarkGray),
-                contentAlignment = Alignment.Center
+        Column {
+            Row(
+                modifier = Modifier.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(order.product_name.take(1), fontWeight = FontWeight.Bold, color = Color.White)
-            }
+                val imageRes = when (order.product_name.lowercase()) {
+                    "cement bricks" -> com.example.pcbbricks.R.drawable.cementbricks
+                    "zig zag brick" -> com.example.pcbbricks.R.drawable.zigzagbrick
+                    "circle cement manhole cover" -> com.example.pcbbricks.R.drawable.circularcementmanholecover
+                    "cement ring size:2.5,3,3,4" -> com.example.pcbbricks.R.drawable.cementring
+                    "1.5 units" -> com.example.pcbbricks.R.drawable.units1_5
+                    "2 units" -> com.example.pcbbricks.R.drawable.units2
+                    "survey poles" -> com.example.pcbbricks.R.drawable.surveypoles
+                    "cement sheets" -> com.example.pcbbricks.R.drawable.cementsheets
+                    "steel" -> com.example.pcbbricks.R.drawable.steelrods
+                    "cement" -> com.example.pcbbricks.R.drawable.cementbag
+                    else -> com.example.pcbbricks.R.drawable.card
+                }
 
-            Spacer(modifier = Modifier.width(16.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(order.order_number ?: "#${order.id}", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
-                Text(order.customer_name ?: "Unknown Customer", color = Color.LightGray, fontSize = 12.sp)
-                Text(order.product_name, fontSize = 14.sp, color = Color.White)
-                Text("Qty: ${order.quantity}", color = Color.LightGray, fontSize = 12.sp)
-            }
-
-            Column(horizontalAlignment = Alignment.End) {
-                Text("₹${order.total_amount ?: order.total_price ?: "0"}", fontWeight = FontWeight.Bold, color = YellowPrimary)
-                Text(
-                    order.status.uppercase(),
-                    color = when(order.status.lowercase()) {
-                        "pending" -> Color.Blue
-                        "confirmed" -> Color(0xFF4CAF50)
-                        "delivered" -> Color.Gray
-                        else -> Color.Gray
-                    },
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(id = imageRes),
+                    contentDescription = order.product_name,
+                    modifier = Modifier
+                        .size(60.dp)
+                        .clip(RoundedCornerShape(8.dp)),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop
                 )
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(order.order_number ?: "#${order.id}", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
+                    Text(order.customer_name ?: "Unknown Customer", color = Color.LightGray, fontSize = 12.sp)
+                    Text(order.product_name, fontSize = 14.sp, color = Color.White)
+                    Text("Qty: ${order.quantity}", color = Color.LightGray, fontSize = 12.sp)
+                }
+
+                Column(horizontalAlignment = Alignment.End) {
+                    Text("₹${order.total_amount ?: order.total_price ?: "0"}", fontWeight = FontWeight.Bold, color = YellowPrimary)
+                    Text(
+                        order.status.uppercase(),
+                        color = when(order.status.lowercase()) {
+                            "pending" -> Color.Blue
+                            "confirmed" -> Color(0xFF4CAF50)
+                            "rejected" -> Color.Red
+                            "delivered" -> Color.Gray
+                            else -> Color.Gray
+                        },
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+
+            if (order.status.lowercase() == "pending") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .padding(bottom = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = onReject,
+                        modifier = Modifier.weight(1f).height(40.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F))
+                    ) {
+                        Text("Reject", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    Button(
+                        onClick = onAccept,
+                        modifier = Modifier.weight(1f).height(40.dp),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
+                    ) {
+                        Text("Accept", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                }
             }
         }
     }

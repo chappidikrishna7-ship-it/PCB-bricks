@@ -53,9 +53,10 @@ import com.example.pcbbricks.ui.theme.YellowPrimary
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CartCustomerScreen(navController: NavController) {
+    var searchText by remember { mutableStateOf("") }
 
     Scaffold(
-        containerColor = Color.White,
+        containerColor = Color.Black,
         topBar = {
             Row(
                 modifier = Modifier
@@ -64,12 +65,12 @@ fun CartCustomerScreen(navController: NavController) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(onClick = { navController.navigateUp() }) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.Black)
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
-                Icon(Icons.Default.ShoppingCart, contentDescription = "Cart", tint = Color.Black)
+                Icon(Icons.Default.ShoppingCart, contentDescription = "Cart", tint = Color.White)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Cart", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                Text("Cart", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
             }
         },
         floatingActionButton = {
@@ -96,7 +97,7 @@ fun CartCustomerScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color.White)
+                .background(Color.Black)
                 .padding(16.dp)
         ) {
             if (CartState.cartItems.isEmpty()) {
@@ -112,22 +113,21 @@ fun CartCustomerScreen(navController: NavController) {
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        var searchText by remember { mutableStateOf("BRICKS") }
                         TextField(
                             value = searchText,
                             onValueChange = { searchText = it },
-                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = Color.Black) },
+                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = Color.White) },
                             modifier = Modifier
                                 .weight(1f)
-                                .border(1.dp, Color.Black, RoundedCornerShape(8.dp))
+                                .border(1.dp, Color.Gray, RoundedCornerShape(8.dp))
                                 .clip(RoundedCornerShape(8.dp)),
                             colors = TextFieldDefaults.colors(
-                                focusedContainerColor = Color.White,
-                                unfocusedContainerColor = Color.White,
+                                focusedContainerColor = Color(0xFF333333),
+                                unfocusedContainerColor = Color(0xFF333333),
                                 focusedIndicatorColor = Color.Transparent,
                                 unfocusedIndicatorColor = Color.Transparent,
-                                focusedTextColor = Color.Black,
-                                unfocusedTextColor = Color.Black
+                                focusedTextColor = Color.White,
+                                unfocusedTextColor = Color.White
                             ),
                             singleLine = true
                         )
@@ -145,13 +145,19 @@ fun CartCustomerScreen(navController: NavController) {
 
                 // Shopping Cart Title
                 item {
-                    Text("Shopping cart", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.Black)
-                    Text("You have ${CartState.cartItems.size} item in your cart", fontSize = 14.sp, color = Color.Black)
+                    Text("Shopping cart", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text("You have ${CartState.cartItems.size} item in your cart", fontSize = 14.sp, color = Color.White)
                     Spacer(modifier = Modifier.height(16.dp))
                 }
 
                 // Cart Items
-                items(CartState.cartItems) { item ->
+                val filteredItems = if (searchText.isBlank()) {
+                    CartState.cartItems
+                } else {
+                    CartState.cartItems.filter { it.name.contains(searchText, ignoreCase = true) }
+                }
+
+                items(filteredItems) { item ->
                     CartListItem(item = item)
                 }
             }
@@ -169,23 +175,24 @@ private fun CartListItem(item: CartItem) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(item.name, fontWeight = FontWeight.SemiBold, color = Color.Black)
+            Text(item.name, fontWeight = FontWeight.SemiBold, color = Color.White)
             Spacer(modifier = Modifier.width(4.dp))
             Column {
                 IconButton(onClick = { CartState.increaseQuantity(item) }, modifier = Modifier.size(20.dp)) {
-                    Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Increase quantity", tint = Color.Black)
+                    Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Increase quantity", tint = Color.White)
                 }
                 IconButton(onClick = { CartState.decreaseQuantity(item) }, modifier = Modifier.size(20.dp)) {
-                    Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Decrease quantity", tint = Color.Black)
+                    Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Decrease quantity", tint = Color.White)
                 }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(item.quantity, color = Color.Black)
+            Text(item.quantity, color = Color.White)
             Spacer(modifier = Modifier.width(8.dp))
             IconButton(onClick = { CartState.removeItem(item) }) {
-                Icon(Icons.Default.Delete, contentDescription = "Remove item", tint = Color.Black)
+                Icon(Icons.Default.Delete, contentDescription = "Remove item", tint = Color.White)
             }
         }
     }
 }
+

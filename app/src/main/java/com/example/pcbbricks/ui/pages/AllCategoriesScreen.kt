@@ -1,5 +1,7 @@
 package com.example.pcbbricks.ui.pages
 
+import androidx.compose.foundation.layout.size
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

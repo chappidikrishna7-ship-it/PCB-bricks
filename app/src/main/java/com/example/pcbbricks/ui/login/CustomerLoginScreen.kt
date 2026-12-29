@@ -73,7 +73,7 @@ fun CustomerLoginScreen(navController: NavController, viewModel: LoginViewModel 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.Black)
             .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -100,7 +100,7 @@ fun CustomerLoginScreen(navController: NavController, viewModel: LoginViewModel 
             text = "customer login",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -108,7 +108,7 @@ fun CustomerLoginScreen(navController: NavController, viewModel: LoginViewModel 
         Text(
             text = "Welcome back you've\nbeen missed!",
             fontSize = 16.sp,
-            color = Color(0xFF555555),
+            color = Color.LightGray,
             textAlign = TextAlign.Center,
             fontWeight = FontWeight.SemiBold
         )
@@ -182,7 +182,7 @@ fun CustomerLoginScreen(navController: NavController, viewModel: LoginViewModel 
                     text = "Sign in",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.Black
                 )
             }
         }
@@ -190,7 +190,7 @@ fun CustomerLoginScreen(navController: NavController, viewModel: LoginViewModel 
         Spacer(modifier = Modifier.height(32.dp))
 
         TextButton(onClick = { navController.navigate("signup") }) {
-            Text(text = "Create an account", color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(text = "Create an account", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         }
 
         Spacer(modifier = Modifier.height(8.dp))

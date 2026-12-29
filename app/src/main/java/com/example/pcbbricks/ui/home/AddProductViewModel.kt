@@ -54,7 +54,7 @@ class AddProductViewModel : ViewModel() {
         _selectedImageUri.value = uri
     }
 
-    fun addProduct(context: Context, name: String, price: String, description: String, discount: String, stock: String, categoryId: String = "1") {
+    fun addProduct(context: Context, name: String, price: String, description: String, discount: String, stock: String, categoryId: String = "1", districts: String = "") {
         if (name.isBlank() || price.isBlank()) {
             _state.value = AddProductState.Error("Name and Price are required.")
             return
@@ -69,6 +69,7 @@ class AddProductViewModel : ViewModel() {
                 val discountPart = discount.toRequestBody("text/plain".toMediaTypeOrNull())
                 val stockPart = stock.toRequestBody("text/plain".toMediaTypeOrNull())
                 val categoryIdPart = categoryId.toRequestBody("text/plain".toMediaTypeOrNull())
+                val districtsPart = districts.toRequestBody("text/plain".toMediaTypeOrNull())
 
                 val imagePart = _selectedImageUri.value?.let { uri ->
                     prepareFilePart(context, "image", uri)
@@ -81,6 +82,10 @@ class AddProductViewModel : ViewModel() {
                     discount = discountPart,
                     stock = stockPart,
                     categoryId = categoryIdPart,
+                    districts = districtsPart,
+                    loadingCharge = "1.50".toRequestBody("text/plain".toMediaTypeOrNull()),
+                    transportUnder80 = "70.0".toRequestBody("text/plain".toMediaTypeOrNull()),
+                    transportAbove80 = "120.0".toRequestBody("text/plain".toMediaTypeOrNull()),
                     image = imagePart
                 )
 
@@ -123,3 +128,5 @@ class AddProductViewModel : ViewModel() {
         }
     }
 }
+
+

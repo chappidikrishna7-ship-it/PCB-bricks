@@ -69,7 +69,7 @@ fun AdminLoginScreen(navController: NavController, viewModel: LoginViewModel = v
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.Black)
             .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -96,7 +96,7 @@ fun AdminLoginScreen(navController: NavController, viewModel: LoginViewModel = v
             text = "Admin Portal",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -168,7 +168,7 @@ fun AdminLoginScreen(navController: NavController, viewModel: LoginViewModel = v
                     text = "Login",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.Black
                 )
             }
         }

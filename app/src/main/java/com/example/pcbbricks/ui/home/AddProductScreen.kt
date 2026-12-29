@@ -23,10 +23,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.rememberAsyncImagePainter
+import com.example.pcbbricks.ui.theme.YellowPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -41,6 +44,7 @@ fun AddProductScreen(navController: androidx.navigation.NavController, viewModel
     var discount by remember { mutableStateOf("0") }
     var stock by remember { mutableStateOf("10") }
     var categoryId by remember { mutableStateOf("1") }
+    var districts by remember { mutableStateOf("") }
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -107,86 +111,33 @@ fun AddProductScreen(navController: androidx.navigation.NavController, viewModel
                     }
                 }
             }
+            
+            Spacer(modifier = Modifier.height(16.dp))
+
+            EditField(label = "Delivery Districts", value = districts, onValueChange = { districts = it })
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Product Name") },
-                modifier = Modifier.fillMaxWidth(),
-                colors =  OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                    unfocusedBorderColor = Color.Gray
-                )
-            )
+            EditField(label = "Product Name", value = name, onValueChange = { name = it })
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            OutlinedTextField(
-                value = price,
-                onValueChange = { price = it },
-                label = { Text("Price (₹)") },
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                colors =  OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                    unfocusedBorderColor = Color.Gray
-                )
-            )
+            EditField(label = "Price (₹)", value = price, onValueChange = { price = it }, keyboardType = KeyboardType.Number)
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            OutlinedTextField(
-                value = description,
-                onValueChange = { description = it },
-                label = { Text("Description") },
-                modifier = Modifier.fillMaxWidth(),
-                minLines = 3,
-                colors =  OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                    unfocusedBorderColor = Color.Gray
-                )
-            )
+            EditField(label = "Description", value = description, onValueChange = { description = it }, singleLine = false)
 
             Spacer(modifier = Modifier.height(8.dp))
             
              Row {
-                OutlinedTextField(
-                    value = discount,
-                    onValueChange = { discount = it },
-                    label = { Text("Discount %") },
-                    modifier = Modifier.weight(1f),
-                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    colors =  OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                        unfocusedBorderColor = Color.Gray
-                    )
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                 OutlinedTextField(
-                    value = stock,
-                    onValueChange = { stock = it },
-                    label = { Text("Stock") },
-                    modifier = Modifier.weight(1f),
-                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                     colors =  OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                        unfocusedBorderColor = Color.Gray
-                    )
-                )
+                 Box(modifier = Modifier.weight(1f)) {
+                     EditField(label = "Discount %", value = discount, onValueChange = { discount = it }, keyboardType = KeyboardType.Number)
+                 }
+                Spacer(modifier = Modifier.width(16.dp))
+                 Box(modifier = Modifier.weight(1f)) {
+                     EditField(label = "Stock", value = stock, onValueChange = { stock = it }, keyboardType = KeyboardType.Number)
+                 }
             }
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -210,8 +161,10 @@ fun AddProductScreen(navController: androidx.navigation.NavController, viewModel
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedTextColor = Color.White,
                         unfocusedTextColor = Color.White,
-                        focusedBorderColor = com.example.pcbbricks.ui.theme.YellowPrimary,
-                        unfocusedBorderColor = Color.Gray
+                        focusedBorderColor = YellowPrimary,
+                        unfocusedBorderColor = Color.Gray,
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent
                     )
                 )
 
@@ -235,19 +188,47 @@ fun AddProductScreen(navController: androidx.navigation.NavController, viewModel
             Spacer(modifier = Modifier.height(24.dp))
 
             Button(
-                onClick = { viewModel.addProduct(context, name, price, description, discount, stock, categoryId) },
+                onClick = { 
+                    viewModel.addProduct(context, name, price, description, discount, stock, categoryId, districts)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = com.example.pcbbricks.ui.theme.YellowPrimary),
+                colors = ButtonDefaults.buttonColors(containerColor = YellowPrimary),
                 enabled = state !is AddProductState.Loading
             ) {
                 if (state is AddProductState.Loading) {
                     CircularProgressIndicator(color = Color.Black, modifier = Modifier.size(24.dp))
                 } else {
-                    Text("Add Product", color = Color.Black)
+                    Text("Add Product", color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             }
         }
     }
+}
+
+@Composable
+private fun EditField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    singleLine: Boolean = true,
+    keyboardType: KeyboardType = KeyboardType.Text
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        modifier = Modifier.fillMaxWidth(),
+        singleLine = singleLine,
+        keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = Color.White,
+            unfocusedTextColor = Color.White,
+            focusedBorderColor = YellowPrimary,
+            unfocusedBorderColor = Color.Gray,
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent
+        )
+    )
 }

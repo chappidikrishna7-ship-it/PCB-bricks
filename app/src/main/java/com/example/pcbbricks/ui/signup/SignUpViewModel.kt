@@ -37,7 +37,17 @@ class SignUpViewModel : ViewModel() {
                     val errorMsg = if (response.body()?.message != null) {
                         response.body()?.message
                     } else if (!response.isSuccessful) {
-                        "Server Error: ${response.code()} ${response.message()}"
+                        val serverMessage = try {
+                            val raw = response.errorBody()?.string()
+                            if (!raw.isNullOrBlank()) {
+                                org.json.JSONObject(raw).optString("message").takeIf { it.isNotBlank() }
+                            } else {
+                                null
+                            }
+                        } catch (_: Exception) {
+                            null
+                        }
+                        serverMessage ?: "Server Error: ${response.code()} ${response.message()}"
                     } else {
                         "Registration failed: Unknown error"
                     }

@@ -45,7 +45,8 @@ fun SubscriptionScreen(
                     Text(
                         "Premium Subscription",
                         style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
                     ) 
                 },
                 navigationIcon = {
@@ -53,12 +54,12 @@ fun SubscriptionScreen(
                         Icon(
                             Icons.Default.ArrowBack, 
                             contentDescription = "Back",
-                            tint = MaterialTheme.colorScheme.onSurface
+                            tint = Color.White
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
+                    containerColor = Color.Black
                 )
             )
         }
@@ -70,8 +71,8 @@ fun SubscriptionScreen(
                 .background(
                     brush = Brush.verticalGradient(
                         colors = listOf(
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.surface
+                            Color(0xFF222222),
+                            Color.Black
                         )
                     )
                 )
@@ -102,7 +103,7 @@ fun SubscriptionScreen(
                 text = if (isSubscribed) "You are a Pro!" else "Upgrade to Pro",
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = Color.White,
                 textAlign = TextAlign.Center
             )
             
@@ -111,7 +112,7 @@ fun SubscriptionScreen(
             Text(
                 text = if (isSubscribed) "Enjoy your premium features." else "Get exclusive features and priority support.",
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                color = Color.LightGray,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
@@ -138,7 +139,7 @@ fun SubscriptionScreen(
                 shape = RoundedCornerShape(24.dp),
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                    containerColor = Color(0xFF1A1A1A)
                 )
             ) {
                 Column(
@@ -149,7 +150,7 @@ fun SubscriptionScreen(
                         text = "Monthly Plan",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = Color.White
                     )
                     
                     Spacer(modifier = Modifier.height(8.dp))
@@ -158,7 +159,7 @@ fun SubscriptionScreen(
                         text = "₹100 / month",
                         style = MaterialTheme.typography.displayMedium,
                         fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.primary
+                        color = com.example.pcbbricks.ui.theme.YellowPrimary
                     )
                     
                     Divider(
@@ -228,7 +229,7 @@ fun SubscriptionFeature(text: String) {
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = Color.White
         )
     }
 }

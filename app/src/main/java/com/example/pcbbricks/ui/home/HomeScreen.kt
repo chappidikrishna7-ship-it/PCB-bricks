@@ -78,7 +78,7 @@ fun HomeScreen(navController: NavHostController, isAdmin: Boolean = false, viewM
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/false") },
+                    onClick = { navController.navigate("category_products/1/General/false") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -251,7 +251,15 @@ private fun TopAppBar(sessionName: String?, navController: NavHostController) {
             )
             Icon(Icons.Filled.CreditCard, contentDescription = "Payment", tint = Color.White)
             Icon(Icons.Filled.LocalShipping, contentDescription = "Delivery", tint = Color.White)
-            Icon(Icons.Filled.Person, contentDescription = "Profile", tint = Color.White)
+            Image(
+                painter = painterResource(id = R.drawable.profile_placeholder),
+                contentDescription = "Profile",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape)
+                    .clickable { navController.navigate("customer_profile") },
+                contentScale = ContentScale.Crop
+            )
         }
     }
 }

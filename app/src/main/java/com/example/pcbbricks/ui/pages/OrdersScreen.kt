@@ -51,7 +51,7 @@ fun OrdersScreen(navController: NavController, viewModel: OrdersViewModel = view
             }
         }
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding).fillMaxSize().background(Color(0xFFF5F5F5))) {
+        Box(modifier = Modifier.padding(innerPadding).fillMaxSize().background(Color.Black)) {
             when (val currentState = state) {
                 is OrdersState.Loading -> {
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center), color = YellowPrimary)
@@ -69,7 +69,7 @@ fun OrdersScreen(navController: NavController, viewModel: OrdersViewModel = view
                 }
                 is OrdersState.Success -> {
                     if (currentState.orders.isEmpty()) {
-                        Text(text = "You haven't placed any orders yet.", modifier = Modifier.align(Alignment.Center))
+                        Text(text = "You haven't placed any orders yet.", color = Color.White, modifier = Modifier.align(Alignment.Center))
                     } else {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
@@ -101,22 +101,35 @@ private fun OrderItemCard(
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A1A)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
+            val imageRes = when (order.product_name.lowercase()) {
+                "cement bricks" -> com.example.pcbbricks.R.drawable.cementbricks
+                "zig zag brick" -> com.example.pcbbricks.R.drawable.zigzagbrick
+                "circle cement manhole cover" -> com.example.pcbbricks.R.drawable.circularcementmanholecover
+                "cement ring size:2.5,3,3,4" -> com.example.pcbbricks.R.drawable.cementring
+                "1.5 units" -> com.example.pcbbricks.R.drawable.units1_5
+                "2 units" -> com.example.pcbbricks.R.drawable.units2
+                "survey poles" -> com.example.pcbbricks.R.drawable.surveypoles
+                "cement sheets" -> com.example.pcbbricks.R.drawable.cementsheets
+                "steel" -> com.example.pcbbricks.R.drawable.steelrods
+                "cement" -> com.example.pcbbricks.R.drawable.cementbag
+                else -> com.example.pcbbricks.R.drawable.card
+            }
+
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(id = imageRes),
+                contentDescription = order.product_name,
                 modifier = Modifier
                     .size(50.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(YellowPrimary),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(order.product_name.take(1), fontWeight = FontWeight.Bold, color = Color.Black)
-            }
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop
+            )
 
             Spacer(modifier = Modifier.width(16.dp))
 
@@ -124,12 +137,14 @@ private fun OrderItemCard(
                 Text(
                     text = "Order #${order.id}",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp
+                    fontSize = 14.sp,
+                    color = Color.White
                 )
                 Text(
                     text = order.product_name,
                     fontSize = 16.sp,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White
                 )
                 Text(
                     text = "Qty: ${order.quantity}",
@@ -142,7 +157,8 @@ private fun OrderItemCard(
                 Text(
                     text = "₹${order.total_price ?: "0"}",
                     fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
+                    fontSize = 16.sp,
+                    color = Color.White
                 )
                 Text(
                     text = order.status.replaceFirstChar { it.uppercase() },

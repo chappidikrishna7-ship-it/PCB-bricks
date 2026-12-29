@@ -91,19 +91,7 @@ fun CategoryProductsScreen(
                         ) {
                             items(currentState.products) { product ->
                                 CategoryProductItem(product = product, onClick = {
-                                    val route = when (product.id) {
-                                        "1" -> "cement_bricks/$isAdmin"
-                                        "2" -> "zigzag_bricks/$isAdmin"
-                                        "3" -> "circle_manhole_cover/$isAdmin"
-                                        "4" -> "cement_ring/$isAdmin"
-                                        "6" -> "transport_1_5_units/$isAdmin"
-                                        "7" -> "transport_2_units/$isAdmin"
-                                        "8" -> "survey_poles/$isAdmin"
-                                        "10" -> "cement_sheets/$isAdmin"
-                                        "11" -> "steel_rods/$isAdmin"
-                                        "12" -> "cement_bags/$isAdmin"
-                                        else -> "product_detail/${product.id}/$isAdmin"
-                                    }
+                                    val route = "product_detail/${product.id}/$isAdmin"
                                     navController.navigate(route)
                                 })
                             }

@@ -76,8 +76,8 @@ class EditProductViewModel : ViewModel() {
         description: String,
         discount: String,
         stock: String,
-        categoryId: String
-    ) {
+        categoryId: String,
+        districts: String, loadingCharge: String, transportUnder80: String, transportAbove80: String) {
         viewModelScope.launch {
             _state.value = EditProductState.Loading
             try {
@@ -88,6 +88,10 @@ class EditProductViewModel : ViewModel() {
                 val discountPart = discount.toRequestBody("text/plain".toMediaTypeOrNull())
                 val stockPart = stock.toRequestBody("text/plain".toMediaTypeOrNull())
                 val catPart = categoryId.toRequestBody("text/plain".toMediaTypeOrNull())
+                val districtsPart = districts.toRequestBody("text/plain".toMediaTypeOrNull())
+                val loadingChargePart = loadingCharge.toRequestBody("text/plain".toMediaTypeOrNull())
+                val transportUnder80Part = transportUnder80.toRequestBody("text/plain".toMediaTypeOrNull())
+                val transportAbove80Part = transportAbove80.toRequestBody("text/plain".toMediaTypeOrNull())
 
                 var imagePart: MultipartBody.Part? = null
                 _selectedImageUri.value?.let { uri ->
@@ -99,7 +103,7 @@ class EditProductViewModel : ViewModel() {
                 }
 
                 val response = RetrofitClient.apiService.updateProduct(
-                    idPart, namePart, pricePart, descPart, discountPart, stockPart, catPart, imagePart
+                    idPart, namePart, pricePart, descPart, discountPart, stockPart, catPart, districtsPart, loadingChargePart, transportUnder80Part, transportAbove80Part, imagePart
                 )
 
                 if (response.isSuccessful && response.body()?.success == true) {
@@ -127,3 +131,6 @@ class EditProductViewModel : ViewModel() {
         _state.value = EditProductState.Idle
     }
 }
+
+
+

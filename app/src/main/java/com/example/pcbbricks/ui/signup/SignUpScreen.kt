@@ -71,7 +71,7 @@ fun SignUpScreen(navController: NavController, viewModel: SignUpViewModel = view
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color.Black)
             .padding(horizontal = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -98,7 +98,7 @@ fun SignUpScreen(navController: NavController, viewModel: SignUpViewModel = view
             text = "Sign Up",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
-            color = Color.Black
+            color = Color.White
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -106,7 +106,7 @@ fun SignUpScreen(navController: NavController, viewModel: SignUpViewModel = view
         Text(
             text = "Join us today!",
             fontSize = 16.sp,
-            color = Color(0xFF555555),
+            color = Color.LightGray,
             textAlign = TextAlign.Center,
             fontWeight = FontWeight.SemiBold
         )
@@ -203,7 +203,7 @@ fun SignUpScreen(navController: NavController, viewModel: SignUpViewModel = view
                     text = "Sign Up",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.Black
                 )
             }
         }

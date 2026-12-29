@@ -54,10 +54,11 @@ import com.example.pcbbricks.ui.theme.YellowPrimary
 fun CustomerSettingsScreen(navController: NavController) {
 
     Scaffold(
+        containerColor = Color.Black,
         bottomBar = {
             NavigationBar(
-                containerColor = Color.White,
-                contentColor = Color.Black
+                containerColor = Color.Black,
+                contentColor = Color.White
             ) {
                 NavigationBarItem(
                     icon = { Icon(Icons.Filled.Home, contentDescription = "Home") },
@@ -65,8 +66,8 @@ fun CustomerSettingsScreen(navController: NavController) {
                     selected = false,
                     onClick = { navController.navigate("home/false") },
                     colors = NavigationBarItemDefaults.colors(
-                        unselectedIconColor = Color.Black,
-                        unselectedTextColor = Color.Black
+                        unselectedIconColor = Color.White,
+                        unselectedTextColor = Color.White
                     )
                 )
                 NavigationBarItem(
@@ -105,7 +106,7 @@ fun CustomerSettingsScreen(navController: NavController) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(Color(0xFFF5F5F5)) // Light gray background
+                .background(Color.Black) // Dark background
         ) {
             // Header
             Column(
@@ -129,7 +130,7 @@ fun CustomerSettingsScreen(navController: NavController) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A1A))
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             // Profile Summary
@@ -144,7 +145,7 @@ fun CustomerSettingsScreen(navController: NavController) {
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text("KRISHNA NAIDU", fontWeight = FontWeight.Bold, color = Color.Black)
+                                    Text("KRISHNA NAIDU", fontWeight = FontWeight.Bold, color = Color.White)
                                     Text("krishnanaidu@gmail.com", color = Color.Gray, fontSize = 12.sp)
                                 }
                             }
@@ -183,7 +184,7 @@ private fun SettingsItem(text: String, icon: ImageVector, onClick: () -> Unit = 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text, fontWeight = FontWeight.Medium, color = Color.Black)
+        Text(text, fontWeight = FontWeight.Medium, color = Color.White)
         Icon(icon, contentDescription = null, tint = Color.Gray)
     }
 }

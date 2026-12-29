@@ -79,7 +79,7 @@ fun AdminSettingsScreen(navController: NavController) {
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,

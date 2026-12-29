@@ -1,9 +1,12 @@
 package com.example.pcbbricks.ui.pages
 
+
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -79,7 +82,7 @@ fun AdminStockScreen(
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -294,56 +297,47 @@ private fun PieChart(trendingProducts: List<TrendingProduct>) {
         Slice(product.percent.toFloat(), colors.getOrElse(index) { Color.Gray }, "${product.percent}%", product.name)
     }
 
-    val chartSize = 220.dp
-    Box(modifier = Modifier.size(chartSize), contentAlignment = Alignment.Center) {
-        val density = LocalDensity.current
-        val chartSizePx = with(density) { chartSize.toPx() }
-
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            var startAngle = -90f
-            slices.forEach { slice ->
-                drawArc(
-                    color = slice.color,
-                    startAngle = startAngle,
-                    sweepAngle = 360f * (slice.percentage / 100f),
-                    useCenter = true,
-                    size = Size(size.width - 32.dp.toPx(), size.height - 32.dp.toPx()),
-                    topLeft = Offset(16.dp.toPx(), 16.dp.toPx())
-                )
-                startAngle += 360f * (slice.percentage / 100f)
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        val chartSize = 180.dp
+        Box(modifier = Modifier.size(chartSize), contentAlignment = Alignment.Center) {
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                var startAngle = -90f
+                slices.forEach { slice ->
+                    drawArc(
+                        color = slice.color,
+                        startAngle = startAngle,
+                        sweepAngle = 360f * (slice.percentage / 100f),
+                        useCenter = true,
+                        size = size,
+                        topLeft = Offset(0f, 0f)
+                    )
+                    startAngle += 360f * (slice.percentage / 100f)
+                }
             }
         }
 
-        slices.forEachIndexed { index, slice ->
-            val angleInDegrees = -90f + (360f * (slices.take(index).sumOf { it.percentage.toDouble() } / 100f)) + (360f * (slice.percentage / 200f))
-            val radius = chartSizePx / 4
-            val x = (radius * cos(Math.toRadians(angleInDegrees.toDouble()))).toFloat() + chartSizePx / 2
-            val y = (radius * sin(Math.toRadians(angleInDegrees.toDouble()))).toFloat() + chartSizePx / 2
+        Spacer(modifier = Modifier.height(24.dp))
 
-            PieChartLabel(
-                slice.label,
-                slice.name,
-                Modifier.offset {
-                    IntOffset(
-                        x = (x - chartSizePx / 2).toInt(),
-                        y = (y - chartSizePx / 2).toInt()
-                    )
+        // Legend
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            slices.forEach { slice ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(modifier = Modifier.size(16.dp).clip(CircleShape).background(slice.color))
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(text = slice.name, color = Color.LightGray, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    }
+                    Text(text = slice.label, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
-            )
+            }
         }
-    }
-}
-
-@Composable
-private fun PieChartLabel(percentage: String, name: String, modifier: Modifier) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(modifier = Modifier.background(YellowPrimary, RoundedCornerShape(4.dp)).padding(horizontal = 8.dp, vertical = 2.dp)) {
-            Text(text = percentage, color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-        }
-        Text(text = name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp) // Light text
     }
 }
 

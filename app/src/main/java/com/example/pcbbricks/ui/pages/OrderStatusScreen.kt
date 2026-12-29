@@ -29,7 +29,7 @@ import com.example.pcbbricks.ui.theme.YellowPrimary
 
 @Composable
 fun OrderStatusScreen(navController: NavController) {
-    Scaffold(containerColor = Color.White) { innerPadding ->
+    Scaffold(containerColor = Color.Black) { innerPadding ->
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -52,7 +52,7 @@ private fun OrderHeader(navController: NavController) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Home", color = Color.Gray, fontSize = 12.sp)
             Text(" > ", color = Color.Gray, fontSize = 12.sp)
-            Text("Orders", color = Color.Black, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text("Orders", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
         Spacer(modifier = Modifier.height(16.dp))
         Row(
@@ -60,7 +60,7 @@ private fun OrderHeader(navController: NavController) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Order", fontWeight = FontWeight.Bold, fontSize = 24.sp)
+            Text("Order", fontWeight = FontWeight.Bold, fontSize = 24.sp, color = Color.White)
             Button(
                 onClick = { /* TODO */ },
                 colors = ButtonDefaults.buttonColors(containerColor = YellowPrimary),
@@ -148,11 +148,11 @@ private fun OrderItem(imageRes: Int, title: String, details: String, price: Stri
         )
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+            Text(title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = Color.White)
             Text(details, color = Color.Gray, fontSize = 12.sp)
         }
         Column(horizontalAlignment = Alignment.End) {
-            Text("₹$price", fontWeight = FontWeight.Bold)
+            Text("₹$price", fontWeight = FontWeight.Bold, color = Color.White)
             Text("Qty: $qty", color = Color.Gray, fontSize = 12.sp)
         }
     }
@@ -161,17 +161,17 @@ private fun OrderItem(imageRes: Int, title: String, details: String, price: Stri
 @Composable
 private fun PaymentAndDeliveryDetails() {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text("Delivery", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text("Delivery", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
         Spacer(modifier = Modifier.height(4.dp))
         Text("Address", color = Color.Gray, fontSize = 12.sp)
-        Text("VKR Puram (Veerakaverirajupuram) in Nagari Mandal, Chittoor District, Andhra Pradesh, PIN 517590", fontSize = 12.sp, lineHeight = 16.sp)
+        Text("VKR Puram (Veerakaverirajupuram) in Nagari Mandal, Chittoor District, Andhra Pradesh, PIN 517590", fontSize = 12.sp, lineHeight = 16.sp, color = Color.White)
     }
 }
 
 @Composable
 private fun OrderSummary() {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Text("Order Summary", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Text("Order Summary", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = Color.White)
         Spacer(modifier = Modifier.height(8.dp))
         SummaryRow("Amount", "25,270")
         SummaryRow("Discount", "(0%) - 660")
@@ -179,8 +179,8 @@ private fun OrderSummary() {
         SummaryRow("Tax", "%")
         Divider(modifier = Modifier.padding(vertical = 8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Total", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-            Text("26,533", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.Black)
+            Text("Total", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
+            Text("26,533", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = Color.White)
         }
     }
 }
@@ -189,6 +189,6 @@ private fun OrderSummary() {
 private fun SummaryRow(label: String, value: String) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, fontSize = 12.sp, color = Color.Gray)
-        Text(value, fontSize = 12.sp, color = Color.Black, fontWeight = FontWeight.SemiBold)
+        Text(value, fontSize = 12.sp, color = Color.White, fontWeight = FontWeight.SemiBold)
     }
 }

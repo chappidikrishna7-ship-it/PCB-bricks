@@ -81,6 +81,25 @@ fun AppNavGraph(navController: NavHostController) {
         composable("admin_profile") { AdminProfileScreen(navController) }
         composable("customer_profile") { CustomerProfileScreen(navController) }
         composable("cart") { CartCustomerScreen(navController) }
+        composable(
+            "buy_now/{productId}/{productName}/{productPrice}/{loadingCharge}/{transportUnder}/{transportAbove}",
+            arguments = listOf(
+                navArgument("productId") { type = NavType.StringType },
+                navArgument("productName") { type = NavType.StringType },
+                navArgument("productPrice") { type = NavType.StringType },
+                navArgument("loadingCharge") { type = NavType.StringType },
+                navArgument("transportUnder") { type = NavType.StringType },
+                navArgument("transportAbove") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getString("productId") ?: ""
+            val productName = backStackEntry.arguments?.getString("productName") ?: ""
+            val productPrice = backStackEntry.arguments?.getString("productPrice") ?: "25"
+            val loadingCharge = backStackEntry.arguments?.getString("loadingCharge") ?: "1.50"
+            val transportUnder = backStackEntry.arguments?.getString("transportUnder") ?: "70.0"
+            val transportAbove = backStackEntry.arguments?.getString("transportAbove") ?: "120.0"
+            com.example.pcbbricks.ui.pages.BuyNowScreen(navController, productId, productName, productPrice, loadingCharge, transportUnder, transportAbove)
+        }
         composable("cart_admin") { CartAdminScreen(navController) }
         composable("admin_settings") { AdminSettingsScreen(navController) }
         composable("customer_settings") { CustomerSettingsScreen(navController) }
@@ -147,3 +166,6 @@ fun AppNavGraph(navController: NavHostController) {
         composable("subscription") { SubscriptionScreen(navController) }
     }
 }
+
+
+

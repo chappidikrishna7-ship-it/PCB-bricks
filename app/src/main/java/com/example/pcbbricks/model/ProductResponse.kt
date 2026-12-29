@@ -11,5 +11,6 @@ data class ProductData(
     val image: String,
     val description: String?,
     val discount: String?,
-    val price: String?
+    val price: String?,
+    val districts: String?
 )

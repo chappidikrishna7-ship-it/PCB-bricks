@@ -22,21 +22,35 @@ class AdminStockViewModel : ViewModel() {
         viewModelScope.launch {
             _state.value = AdminStockState.Loading
             try {
-                val response = RetrofitClient.apiService.getStockDashboard()
-                if (response.isSuccessful) {
-                    val body = response.body()
-                    if (body?.success == true) {
-                        body.data?.let {
-                            _state.value = AdminStockState.Success(it)
-                        } ?: run {
-                            _state.value = AdminStockState.Error("No data found")
-                        }
-                    } else {
-                        _state.value = AdminStockState.Error("Failed to fetch dashboard data")
-                    }
-                } else {
-                    _state.value = AdminStockState.Error(response.message())
-                }
+                // Mock Data for the Graphs
+                val mockData = StockDashboardData(
+                    monthly_stock = listOf(
+                        com.example.pcbbricks.model.MonthlyStock("Cement Bricks", "1,200"),
+                        com.example.pcbbricks.model.MonthlyStock("Red Bricks", "8,500"),
+                        com.example.pcbbricks.model.MonthlyStock("Concrete", "450"),
+                        com.example.pcbbricks.model.MonthlyStock("Sand", "2,300")
+                    ),
+                    weekly_chart = listOf(
+                        com.example.pcbbricks.model.WeeklyChartData("Mon", "20", "50"),
+                        com.example.pcbbricks.model.WeeklyChartData("Tue", "45", "40"),
+                        com.example.pcbbricks.model.WeeklyChartData("Wed", "30", "60"),
+                        com.example.pcbbricks.model.WeeklyChartData("Thu", "55", "30"),
+                        com.example.pcbbricks.model.WeeklyChartData("Fri", "40", "45"),
+                        com.example.pcbbricks.model.WeeklyChartData("Sat", "70", "20"),
+                        com.example.pcbbricks.model.WeeklyChartData("Sun", "15", "80")
+                    ),
+                    trending_products = listOf(
+                        com.example.pcbbricks.model.TrendingProduct("Cement Bricks", 40),
+                        com.example.pcbbricks.model.TrendingProduct("Red Bricks", 30),
+                        com.example.pcbbricks.model.TrendingProduct("Sand", 20),
+                        com.example.pcbbricks.model.TrendingProduct("Concrete", 10)
+                    )
+                )
+                
+                // Simulate network delay
+                kotlinx.coroutines.delay(1000)
+                _state.value = AdminStockState.Success(mockData)
+                
             } catch (e: Exception) {
                 _state.value = AdminStockState.Error(e.message ?: "Unknown error")
             }

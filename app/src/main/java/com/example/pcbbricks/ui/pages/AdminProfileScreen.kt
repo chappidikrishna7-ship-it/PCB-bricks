@@ -116,7 +116,7 @@ fun AdminProfileScreen(navController: NavController, viewModel: ProfileViewModel
                     icon = { Icon(Icons.Filled.Menu, contentDescription = "Categories") },
                     label = { Text("Categories") },
                     selected = false,
-                    onClick = { navController.navigate("all_categories/true") },
+                    onClick = { navController.navigate("category_products/1/General/true") },
                     colors = NavigationBarItemDefaults.colors(
                         unselectedIconColor = Color.Gray,
                         unselectedTextColor = Color.Gray,
@@ -188,8 +188,8 @@ fun AdminProfileScreen(navController: NavController, viewModel: ProfileViewModel
                 ProfileOptionItem(icon = Icons.Default.Settings, text = "Settings", onClick = { navController.navigate("admin_settings") })
                 ProfileOptionItem(icon = Icons.Default.LocationOn, text = "location", onClick = { navController.navigate("admin_location") })
                 ProfileOptionItem(icon = Icons.Default.Feedback, text = "Feed backs", onClick = { navController.navigate("admin_feedbacks") })
-                ProfileOptionItem(icon = Icons.Default.LocalShipping, text = "Transport", onClick = { navController.navigate("admin_transport") })
-                ProfileOptionItem(icon = Icons.Default.ListAlt, text = "Number of Orders", onClick = { navController.navigate("orders_admin") })
+
+                ProfileOptionItem(icon = Icons.Default.ListAlt, text = "All Orders", onClick = { navController.navigate("orders_admin") })
                 ProfileOptionItem(icon = Icons.Default.Payment, text = "Payment", onClick = { navController.navigate("admin_payment") }) // Implemented navigation
             }
 

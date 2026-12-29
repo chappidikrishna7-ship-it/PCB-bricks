@@ -64,7 +64,7 @@ fun ProductDetailScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = YellowPrimary)
             )
         },
-        containerColor = Color.White
+        containerColor = Color.Black
     ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize().padding(innerPadding)) {
             when (val currentState = state) {
@@ -133,7 +133,7 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
                     .fillMaxWidth()
                     .height(300.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFFF5F5F5)),
+                    .background(Color(0xFF1A1A1A)),
                 contentAlignment = Alignment.Center
             ) {
                 AsyncImage(
@@ -152,7 +152,7 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
                 text = product.name,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color.Black
+                color = Color.White
             )
         }
 
@@ -162,7 +162,7 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
                     text = "₹${product.final_price}",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = Color.Black
+                    color = Color.White
                 )
                 if (product.discount > 0) {
                     Spacer(modifier = Modifier.width(12.dp))
@@ -189,14 +189,37 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
                     text = "Description",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black
+                    color = Color.White
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = product.description,
                     fontSize = 14.sp,
-                    color = Color.DarkGray,
+                    color = Color.LightGray,
                     lineHeight = 20.sp
+                )
+            }
+        }
+
+        if (!product.districts.isNullOrEmpty()) {
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.LocationOn, contentDescription = "Location", tint = YellowPrimary)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Delivery Available in:",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = product.districts,
+                    fontSize = 14.sp,
+                    color = Color.LightGray,
+                    modifier = Modifier.padding(start = 32.dp)
                 )
             }
         }
@@ -222,8 +245,7 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
                     }
                     Button(
                         onClick = { 
-                            CartState.addItem(CartItem(product.name, "1"))
-                            navController.navigate("cart")
+                            navController.navigate("buy_now/${product.id}/${product.name}/${product.price}/${product.loading_charge}/${product.transport_under_80}/${product.transport_above_80}")
                         },
                         modifier = Modifier.weight(1f).height(48.dp),
                         shape = RoundedCornerShape(8.dp),
@@ -238,3 +260,4 @@ private fun ProductContent(product: ProductDetailData, navController: NavControl
         }
     }
 }
+

@@ -52,6 +52,10 @@ fun AdminEditProductScreen(
     var discount by remember { mutableStateOf("0") }
     var stock by remember { mutableStateOf("0") }
     var categoryId by remember { mutableStateOf("1") }
+    var districts by remember { mutableStateOf("") }
+    var loadingCharge by remember { mutableStateOf("1.50") }
+    var transportUnder80 by remember { mutableStateOf("70.0") }
+    var transportAbove80 by remember { mutableStateOf("120.0") }
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -74,6 +78,10 @@ fun AdminEditProductScreen(
             discount = it.discount.toString()
             stock = it.stock.toString()
             categoryId = it.category_id.toString()
+            districts = it.districts ?: ""
+            loadingCharge = it.loading_charge?.toString() ?: "1.50"
+            transportUnder80 = it.transport_under_80?.toString() ?: "70.0"
+            transportAbove80 = it.transport_above_80?.toString() ?: "120.0"
         }
     }
 
@@ -161,6 +169,18 @@ fun AdminEditProductScreen(
                     EditField(label = "Description", value = description, onValueChange = { description = it }, singleLine = false)
                 }
                 item {
+                    EditField(label = "Delivery Districts (e.g. Chennai, Madurai)", value = districts, onValueChange = { districts = it }, singleLine = false)
+                }
+                item {
+                    EditField(label = "Loading Charge (₹ per item)", value = loadingCharge, onValueChange = { loadingCharge = it }, keyboardType = KeyboardType.Number)
+                }
+                item {
+                    EditField(label = "Transport Charge (≤ 80KM)", value = transportUnder80, onValueChange = { transportUnder80 = it }, keyboardType = KeyboardType.Number)
+                }
+                item {
+                    EditField(label = "Transport Charge (> 80KM)", value = transportAbove80, onValueChange = { transportAbove80 = it }, keyboardType = KeyboardType.Number)
+                }
+                item {
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Box(modifier = Modifier.weight(1f)) {
                             EditField(label = "Discount %", value = discount, onValueChange = { discount = it }, keyboardType = KeyboardType.Number)
@@ -222,7 +242,7 @@ fun AdminEditProductScreen(
             Button(
                 onClick = { 
                     if (productId != null) {
-                        viewModel.updateProduct(context, productId, name, price, description, discount, stock, categoryId)
+                        viewModel.updateProduct(context, productId, name, price, description, discount, stock, categoryId, districts, loadingCharge, transportUnder80, transportAbove80)
                     }
                 },
                 modifier = Modifier

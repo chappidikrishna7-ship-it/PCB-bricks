@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCB Bricks — Padmavathi Cement Bricks | Quality Construction Materials</title>
+  <meta name="description" content="Padmavathi Cement Bricks (VKR Puram, Chittoor District) — Premium cement bricks, zig-zag pavers, steel rods, cement bags, rings, poles, and reliable delivery across Chittoor." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            amberbrand: {
+              300: '#FFEE58',
+              400: '#FFD600',
+              500: '#FFC107',
+              600: '#F59E0B',
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Chart.js for Admin Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Design System & Animations -->
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-[#060607] text-slate-100 antialiased selection:bg-amber-400 selection:text-black">
+  <!-- Ambient Animated Background -->
+  <div class="bg-blueprint"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Main App Wrapper -->
+  <div class="relative z-10 flex min-h-screen flex-col">
+    <!-- Navbar -->
+    <header id="navbar" class="navbar-blur sticky top-0 z-40 transition-all duration-300"></header>
+
+    <!-- Routed View Container -->
+    <main id="app" class="flex-1"></main>
+
+    <!-- Footer -->
+    <footer id="footer" class="border-t border-white/10 bg-[#08080a]/90 backdrop-blur-xl"></footer>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden"></div>
+
+  <!-- Modal Host (Add/Edit Product, Confirm Delete, Payment QR) -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden"></div>
+
+  <!-- Toast Host -->
+  <div id="toast-root" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- App Scripts -->
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
