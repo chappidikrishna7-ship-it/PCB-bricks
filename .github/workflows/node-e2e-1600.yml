@@ -1,0 +1,51 @@
+name: Run All 1,600 Node.js Checks & Export Excel
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  node-e2e-1600:
+    name: Run All 1,600 Node.js Checks & Export Excel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Node.js testing dependencies
+        working-directory: testing-node
+        run: npm install --no-audit --no-fund
+
+      - name: Start local static server for PCBricksWeb
+        run: |
+          npx --yes http-server PCBricksWeb -p 8080 -s &
+          sleep 3
+
+      - name: Execute all 1,600 checks & export Excel
+        working-directory: testing-node
+        env:
+          PCB_WEB_BASE_URL: http://127.0.0.1:8080/
+          PCB_API_BASE_URL: http://127.0.0.1:8080/Bricks/
+          SELENIUM_HEADLESS: "true"
+        run: npm run test:all
+
+      - name: Upload downloadable Excel & test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pcb-bricks-1600-node-e2e-reports
+          path: |
+            testing-node/reports/PCB_Bricks_1600_E2E_Suite.xlsx
+            testing-node/reports/master_report.html
+            testing-node/reports/master_report.json
+            testing-node/reports/results_summary.csv
+            testing-node/reports/github_summary.md
+            testing-node/reports/*_report.json

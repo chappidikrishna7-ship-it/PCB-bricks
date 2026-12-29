@@ -1,0 +1,25 @@
+{
+  "name": "pcb-bricks-node-e2e",
+  "version": "1.0.0",
+  "description": "Node.js E2E testing framework (Appium for Android + Selenium for PCBricksWeb + Security + Load) with 1,600 test cases and Excel reporting",
+  "private": true,
+  "scripts": {
+    "export:excel": "node scripts/generate_cases_1600.js",
+    "test:mobile": "node scripts/run_all_1600.js --suite=mobile",
+    "test:website": "node scripts/run_all_1600.js --suite=website",
+    "test:security": "node scripts/run_all_1600.js --suite=security",
+    "test:performance": "node scripts/run_all_1600.js --suite=performance",
+    "test:all": "node scripts/run_all_1600.js --suite=all",
+    "selenium:smoke": "node scripts/selenium_live_smoke.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.27.0"
+  },
+  "optionalDependencies": {
+    "webdriverio": "^9.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
