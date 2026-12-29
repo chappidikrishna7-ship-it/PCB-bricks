@@ -1,0 +1,26 @@
+{
+  "app_name": "PCB Bricks (Padmavathi Cement Bricks)",
+  "package_name": "com.example.pcbbricks",
+  "min_sdk": 24,
+  "target_sdk": 35,
+  "compile_sdk": 35,
+  "main_activity": ".MainActivity",
+  "source_root": "app/src/main",
+  "automation_frameworks": {
+    "ci_executable": "Python static, manifest, NavGraph, resource, and API-contract verification",
+    "device_ui": "Appium / Espresso (requires emulator or USB Android device)"
+  },
+  "backend_base_url_env": "PCB_API_BASE_URL",
+  "default_backend_base_url": "http://127.0.0.1/Bricks/",
+  "known_screens": [
+    "logo", "customer_login", "signup", "admin_login", "admin_home",
+    "add_product", "home", "orders", "orders_admin", "admin_profile",
+    "customer_profile", "cart", "buy_now", "cart_admin", "admin_settings",
+    "customer_settings", "payment_details", "payment_qr_code",
+    "all_categories", "order_status", "admin_order_status", "admin_stock",
+    "admin_transport", "admin_feedbacks", "admin_payment", "admin_location",
+    "about_us", "privacy_policy", "terms_conditions", "admin_edit_profile",
+    "admin_edit_product", "customer_edit_profile", "product_detail",
+    "category_products", "subscription"
+  ]
+}

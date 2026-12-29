@@ -1,0 +1,31 @@
+name: Load and Performance Testing
+
+on:
+  workflow_dispatch:
+
+jobs:
+  performance-tests:
+    name: Controlled Performance Baseline (300 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r testing/requirements.txt
+      - run: python testing/test-data/generate_test_suite.py
+      - name: Start local static server for PCBricksWeb
+        run: |
+          python -m http.server 8080 --directory PCBricksWeb &
+          sleep 2
+      - env:
+          PCB_WEB_BASE_URL: http://127.0.0.1:8080/
+        run: python testing/performance/scripts/run_performance_tests.py
+      - name: Write Performance Summary
+        run: |
+          python -c "import json,os; s=json.load(open('testing/performance/reports/performance_report.json')); open(os.environ['GITHUB_STEP_SUMMARY'],'a').write(f'## Performance Suite\n- Total: {s[\"total\"]}\n- Executed: {s[\"executed\"]}\n- Passed: {s[\"passed\"]}\n- Failed: {s[\"failed\"]}\n- Not Executed: {s[\"not_executed\"]}\n')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-test-report
+          path: testing/performance/reports/

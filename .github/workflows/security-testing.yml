@@ -1,0 +1,25 @@
+name: Security and Vulnerability Testing
+
+on:
+  workflow_dispatch:
+
+jobs:
+  security-tests:
+    name: Safe OWASP Security Baseline (300 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r testing/requirements.txt
+      - run: python testing/test-data/generate_test_suite.py
+      - run: python testing/security/scanners/run_security_tests.py
+      - name: Write Security Summary
+        run: |
+          python -c "import json,os; s=json.load(open('testing/security/reports/security_report.json')); open(os.environ['GITHUB_STEP_SUMMARY'],'a').write(f'## Security Suite\n- Total: {s[\"total\"]}\n- Executed: {s[\"executed\"]}\n- Passed: {s[\"passed\"]}\n- Failed: {s[\"failed\"]}\n- Blocked: {s[\"blocked\"]}\n- Not Executed: {s[\"not_executed\"]}\n')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-test-report
+          path: testing/security/reports/

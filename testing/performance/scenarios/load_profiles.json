@@ -1,0 +1,20 @@
+{
+  "environment": "local-controlled",
+  "note": "Simulated virtual users (VUs) are NOT registered customer accounts. Run heavy profiles only against local or staging environments.",
+  "profiles": [
+    { "name": "smoke", "vus": 1, "duration_seconds": 10, "p95_target_ms": 500 },
+    { "name": "baseline", "vus": 5, "duration_seconds": 30, "p95_target_ms": 800 },
+    { "name": "moderate_load", "vus": 20, "duration_seconds": 60, "p95_target_ms": 1500 },
+    { "name": "stress_staged", "vus": 50, "duration_seconds": 120, "p95_target_ms": 2500 },
+    { "name": "spike_controlled", "vus": 40, "duration_seconds": 30, "p95_target_ms": 3000 }
+  ],
+  "endpoints": [
+    "/PCBricksWeb/",
+    "/PCBricksWeb/styles.css",
+    "/PCBricksWeb/api.js",
+    "/PCBricksWeb/app.js",
+    "/Bricks/api/test_connection.php",
+    "/Bricks/api/products/list.php",
+    "/Bricks/api/categories/list.php"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "project": "PCB Bricks \u2014 Padmavathi Cement Bricks",
+  "duration_seconds": 1.0,
+  "total": 1200,
+  "executed": 723,
+  "passed": 573,
+  "failed": 45,
+  "blocked": 105,
+  "not_executed": 477,
+  "pass_rate": 79.3,
+  "suites": [
+    {
+      "suite": "Mobile Application Testing",
+      "total": 300,
+      "executed": 160,
+      "passed": 160,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 140
+    },
+    {
+      "suite": "Website Testing",
+      "live_server_reachable": true,
+      "live_server_status": "HTTP 200 OK",
+      "total": 300,
+      "executed": 235,
+      "passed": 235,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 65
+    },
+    {
+      "suite": "Security Testing",
+      "total": 300,
+      "executed": 255,
+      "passed": 105,
+      "failed": 45,
+      "blocked": 105,
+      "not_executed": 45,
+      "unique_findings": [
+        {
+          "id": "SEC-085",
+          "severity": "Critical",
+          "issue": "DEFECT: Plain-text password check in api/auth/login.php"
+        },
+        {
+          "id": "SEC-086",
+          "severity": "Critical",
+          "issue": "DEFECT: Unsalted md5() used in api/admin/auth/login.php"
+        },
+        {
+          "id": "SEC-087",
+          "severity": "High",
+          "issue": "DEFECT: Raw JSON body logged to login_log.txt"
+        },
+        {
+          "id": "SEC-265",
+          "severity": "Medium",
+          "issue": "FINDING: usesCleartextTraffic=true (dev HTTP mode)"
+        }
+      ]
+    },
+    {
+      "suite": "Load and Performance Testing",
+      "probes": {
+        "/PCBricksWeb/": {
+          "ok": true,
+          "ms": 33.13,
+          "bytes": 2948
+        },
+        "/PCBricksWeb/styles.css": {
+          "ok": true,
+          "ms": 7.28,
+          "bytes": 8656
+        },
+        "/PCBricksWeb/api.js": {
+          "ok": true,
+          "ms": 27.63,
+          "bytes": 5305
+        },
+        "/PCBricksWeb/app.js": {
+          "ok": true,
+          "ms": 13.97,
+          "bytes": 85798
+        },
+        "api/test_connection.php": {
+          "ok": true,
+          "ms": 21.64,
+          "bytes": 297
+        },
+        "api/products/list.php": {
+          "ok": true,
+          "ms": 28.79,
+          "bytes": 3360
+        },
+        "api/categories/list.php": {
+          "ok": true,
+          "ms": 35.62,
+          "bytes": 79
+        }
+      },
+      "total": 300,
+      "executed": 73,
+      "passed": 73,
+      "failed": 0,
+      "blocked": 0,
+      "not_executed": 227
+    }
+  ]
+}

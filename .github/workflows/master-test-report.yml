@@ -1,0 +1,51 @@
+name: Master Test Suite & Report (1,200 Checks)
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  master-test-report:
+    name: Run All 1,200 Checks & Export Excel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install testing dependencies
+        run: pip install -r testing/requirements.txt
+
+      - name: Generate 1,200 test cases Excel workbook
+        run: python testing/test-data/generate_test_suite.py
+
+      - name: Start local static server for PCBricksWeb
+        run: |
+          python -m http.server 8080 --directory PCBricksWeb &
+          sleep 2
+
+      - name: Run master automated test suite
+        env:
+          PCB_WEB_BASE_URL: http://127.0.0.1:8080/
+          PCB_API_BASE_URL: http://127.0.0.1:8080/Bricks/
+        run: python testing/run_master_suite.py
+
+      - name: Upload test reports & Excel workbook
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pcb-bricks-master-test-reports
+          path: |
+            testing/test-cases/Complete_Software_Testing_Suite.xlsx
+            testing/reports/
+            testing/mobile/reports/
+            testing/website/reports/
+            testing/security/reports/
+            testing/performance/reports/

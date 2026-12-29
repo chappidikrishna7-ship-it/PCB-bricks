@@ -1,0 +1,5 @@
+Suite,Total,Executed,Passed,Failed,Blocked,Not Executed
+Mobile Application Testing,300,160,160,0,0,140
+Website Testing,300,235,235,0,0,65
+Security Testing,300,255,105,45,105,45
+Load and Performance Testing,300,73,73,0,0,227

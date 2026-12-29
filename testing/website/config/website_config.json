@@ -1,0 +1,17 @@
+{
+  "site_name": "PCBricksWeb — Padmavathi Cement Bricks",
+  "web_root": "PCBricksWeb",
+  "base_url_env": "PCB_WEB_BASE_URL",
+  "default_base_url": "http://localhost/PCBricksWeb/",
+  "api_base_url_env": "PCB_API_BASE_URL",
+  "default_api_base_url": "http://localhost/Bricks/",
+  "routes": [
+    "#home", "#products", "#categories", "#product/1",
+    "#calculator", "#orders", "#login", "#signup",
+    "#admin-login", "#admin", "#about", "#privacy", "#terms"
+  ],
+  "automation_frameworks": {
+    "ci_executable": "Python HTML/CSS/JS/DOM/Contract/Accessibility & local HTTP checks",
+    "browser_e2e": "Playwright / Selenium (optional headless Chromium)"
+  }
+}

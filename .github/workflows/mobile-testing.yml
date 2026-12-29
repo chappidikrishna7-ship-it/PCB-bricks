@@ -1,0 +1,30 @@
+name: Mobile Application Automated Testing
+
+on:
+  push:
+    branches: [master, main]
+    paths: ["app/**", "testing/mobile/**"]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  mobile-tests:
+    name: Android Verification Suite (300 Cases)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r testing/requirements.txt
+      - run: python testing/test-data/generate_test_suite.py
+      - run: python testing/mobile/tests/run_mobile_tests.py
+      - name: Write Mobile Summary
+        run: |
+          python -c "import json,os; s=json.load(open('testing/mobile/reports/mobile_report.json')); open(os.environ['GITHUB_STEP_SUMMARY'],'a').write(f'## Mobile Suite\n- Total: {s[\"total\"]}\n- Executed: {s[\"executed\"]}\n- Passed: {s[\"passed\"]}\n- Failed: {s[\"failed\"]}\n- Not Executed: {s[\"not_executed\"]}\n')"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-test-report
+          path: testing/mobile/reports/

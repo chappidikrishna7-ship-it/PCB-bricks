@@ -1,0 +1,24 @@
+{
+  "scanner_name": "PCB Bricks Safe Security Baseline",
+  "authorized_targets_only": true,
+  "allowed_hosts": ["localhost", "127.0.0.1"],
+  "passive_checks": [
+    "hardcoded_secrets",
+    "cleartext_http_config",
+    "plain_text_password_handling",
+    "weak_hashing_md5",
+    "sql_injection_patterns",
+    "xss_unescaped_dom_sinks",
+    "cors_wildcard_and_preflight",
+    "missing_security_headers",
+    "insecure_file_upload_checks",
+    "debug_logging_sensitive_data",
+    "android_exported_components",
+    "android_backup_rules"
+  ],
+  "zap_safe_mode": {
+    "active_scan": false,
+    "max_duration_minutes": 5,
+    "rate_limit_rps": 5
+  }
+}
